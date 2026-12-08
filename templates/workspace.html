@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLUX — Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="space-page">
+
+    <div class="noise"></div>
+    <canvas id="particles"></canvas>
+
+    <header class="space-nav">
+        <a href="/" class="logo">FLUX<span>.</span></a>
+
+        <div class="space-status">
+            <span class="status-dot"></span>
+            YOUR PERSONAL SPACE
+        </div>
+
+        <a href="/" class="exit-link">EXIT SPACE ↗</a>
+    </header>
+
+    <main class="workspace">
+
+        <div class="workspace-heading">
+            <div class="section-label">THE SHARING ENVIRONMENT / 001</div>
+            <h1>Make your <span>move.</span></h1>
+            <p>Choose a file. Find your device. Let it fly.</p>
+        </div>
+
+        <section class="orbit-area" id="orbitArea">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="space-core">
+                <div class="core-inner">
+                    <span>FLUX</span>
+                    <small>DROP ZONE</small>
+                </div>
+            </div>
+
+
+            <div class="device-portal" id="devicePortal">
+                <div class="portal-ring"></div>
+                <div class="portal-icon">⌘</div>
+
+                <strong id="deviceName">MY DEVICE</strong>
+                <small id="deviceState">NOT CONNECTED</small>
+
+                <button class="connect-device-button" id="connectDevice">
+                    + CONNECT
+                </button>
+            </div>
+
+
+            <div class="space-hint">
+                DRAG A FILE TOWARDS THE PORTAL
+            </div>
+
+        </section>
+
+        <section class="file-dock">
+
+            <div class="dock-heading">
+                <div>
+                    <div class="section-label">YOUR FILES</div>
+                    <h2>Ready to move.</h2>
+                </div>
+
+                <button class="add-file-button" id="addFiles">
+                    + ADD FILES
+                </button>
+
+                <input type="file" id="workspaceInput" multiple hidden>
+            </div>
+
+            <div class="file-list" id="fileList">
+                <div class="empty-state">
+                    <span>＋</span>
+                    <p>Your selected files will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="workspace-footer">
+            <span>FLUX / SHARING, IN MOTION.</span>
+            <span id="interactionStatus">AWAITING YOUR NEXT MOVE</span>
+        </div>
+
+    </main>
+
+    <div class="transfer-toast" id="transferToast">
+        <span>✦</span>
+        <div>
+            <strong>FILE LAUNCHED</strong>
+            <small>Your file reached the demo portal.</small>
+        </div>
+    </div>
+
+
+    <div class="pair-overlay" id="pairOverlay">
+        <div class="pair-panel">
+
+            <button class="pair-close" id="pairClose">×</button>
+
+            <div class="section-label">FLUX / DEVICE CONNECTION</div>
+
+            <h2>Bring your<br><span>devices together.</span></h2>
+
+            <p class="pair-description">
+                Scan this QR code with another device to connect it to your FLUX Space.
+            </p>
+
+            <div class="qr-container" id="qrContainer">
+                <span>GENERATING CONNECTION...</span>
+            </div>
+
+            <div class="pair-code-label">YOUR PAIRING CODE</div>
+            <div class="pair-code" id="pairCode">------</div>
+
+            <div class="pair-status" id="pairStatus">
+                WAITING FOR ANOTHER DEVICE...
+            </div>
+
+            <button class="pair-copy" id="copyPairCode">
+                COPY PAIRING CODE
+            </button>
+
+            <p class="pair-footnote">
+                BOTH DEVICES MUST BE CONNECTED TO THE INTERNET.
+            </p>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+    <script src="/static/space.js"></script>
+</body>
+</html>
