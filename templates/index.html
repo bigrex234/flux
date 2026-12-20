@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080806">
+
+    <title>FLUX — Sharing, in Motion.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="noise"></div>
+    <canvas id="particles"></canvas>
+
+    <div class="ambient-glow"></div>
+
+    <header class="navbar">
+        <a href="/" class="logo">FLUX<span>.</span></a>
+
+        <nav>
+            <a href="#experience">Experience</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="nav-button" id="navEnter">
+            Enter FLUX <span>↗</span>
+        </button>
+    </header>
+
+    <main>
+
+        <section class="hero" id="experience">
+
+            <div class="hero-lines"></div>
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                THE NEXT DIMENSION OF FILE SHARING
+            </div>
+
+            <h1 class="hero-title">
+                MOVE<span class="gold">.</span><br>
+                <span class="outline">WITHOUT</span><br>
+                LIMITS<span class="gold">.</span>
+            </h1>
+
+            <p class="hero-description">
+                Files shouldn't have to travel the ordinary way.
+                Move them, throw them, send them.
+                Experience sharing in an entirely new dimension.
+            </p>
+
+            <div class="hero-actions">
+                <button class="primary-button" id="startButton"
+                    onclick="window.location.href='/space'">
+                    <span>Experience FLUX</span>
+                    <span class="arrow">↗</span>
+                </button>
+
+                <a href="#about" class="secondary-button">
+                    Discover the experience <span>↓</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <div class="scroll-indicator">
+                    <span class="scroll-line"></span>
+                    SCROLL TO EXPLORE
+                </div>
+
+                <div class="hero-caption">
+                    DESIGNED FOR MOVEMENT.
+                    <span>BUILT FOR EVERY DEVICE.</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+            <div class="section-label">01 / A DIFFERENT WAY TO SHARE</div>
+
+            <h2>
+                Sharing is no longer<br>
+                <span>just sending.</span>
+            </h2>
+
+            <p>
+                Imagine moving a file with a gesture.
+                Throwing it towards another device.
+                Watching it travel through space.
+                That's the experience we're creating.
+            </p>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+                    <span class="feature-number">01</span>
+                    <div class="feature-icon">↗</div>
+                    <h3>Throw it.</h3>
+                    <p>Grab a file. Flick it. Let it fly.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">02</span>
+                    <div class="feature-icon">◉</div>
+                    <h3>Find them.</h3>
+                    <p>Connect your devices effortlessly.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-number">03</span>
+                    <div class="feature-icon">✳</div>
+                    <h3>Send it.</h3>
+                    <p>Experience sharing without boundaries.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <footer>
+            <a href="/" class="logo">FLUX<span>.</span></a>
+            <span>SHARING, IN MOTION.</span>
+            <span>© 2026 FLUX</span>
+        </footer>
+
+    </main>
+
+    <!-- File selection experience -->
+    <div class="drop-overlay" id="dropOverlay">
+        <div class="drop-panel">
+            <button class="close-drop" id="closeDrop">×</button>
+
+            <div class="section-label">YOUR NEXT MOVE STARTS HERE</div>
+
+            <h2>Let's make<br><span>something move.</span></h2>
+
+            <div class="drop-zone" id="dropZone">
+                <div class="upload-symbol">↑</div>
+                <h3>Drop your files here</h3>
+                <p>Or select files from your device</p>
+
+                <button class="select-button" id="selectFiles">
+                    Select files
+                </button>
+
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+
+            <div class="selected-files" id="selectedFiles"></div>
+
+            <p class="privacy-note">
+                YOUR FILES STAY YOURS. TRANSFER COMING SOON.
+            </p>
+        </div>
+    </div>
+
+    <script src="/static/main.js"></script>
+
+</body>
+</html>
