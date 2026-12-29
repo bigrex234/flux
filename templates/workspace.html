@@ -1,151 +1,32 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLUX — Space</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body class="space-page">
-
-    <div class="noise"></div>
-    <canvas id="particles"></canvas>
-
-    <header class="space-nav">
-        <a href="/" class="logo">FLUX<span>.</span></a>
-
-        <div class="space-status">
-            <span class="status-dot"></span>
-            YOUR PERSONAL SPACE
-        </div>
-
-        <a href="/" class="exit-link">EXIT SPACE ↗</a>
-    </header>
-
-    <main class="workspace">
-
-        <div class="workspace-heading">
-            <div class="section-label">THE SHARING ENVIRONMENT / 001</div>
-            <h1>Make your <span>move.</span></h1>
-            <p>Choose a file. Find your device. Let it fly.</p>
-        </div>
-
-        <section class="orbit-area" id="orbitArea">
-
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-
-            <div class="space-core">
-                <div class="core-inner">
-                    <span>FLUX</span>
-                    <small>DROP ZONE</small>
-                </div>
-            </div>
-
-
-            <div class="device-portal" id="devicePortal">
-                <div class="portal-ring"></div>
-                <div class="portal-icon">⌘</div>
-
-                <strong id="deviceName">MY DEVICE</strong>
-                <small id="deviceState">NOT CONNECTED</small>
-
-                <button class="connect-device-button" id="connectDevice">
-                    + CONNECT
-                </button>
-            </div>
-
-
-            <div class="space-hint">
-                DRAG A FILE TOWARDS THE PORTAL
-            </div>
-
-        </section>
-
-        <section class="file-dock">
-
-            <div class="dock-heading">
-                <div>
-                    <div class="section-label">YOUR FILES</div>
-                    <h2>Ready to move.</h2>
-                </div>
-
-                <button class="add-file-button" id="addFiles">
-                    + ADD FILES
-                </button>
-
-                <input type="file" id="workspaceInput" multiple hidden>
-            </div>
-
-            <div class="file-list" id="fileList">
-                <div class="empty-state">
-                    <span>＋</span>
-                    <p>Your selected files will appear here.</p>
-                </div>
-            </div>
-
-        </section>
-
-        <div class="workspace-footer">
-            <span>FLUX / SHARING, IN MOTION.</span>
-            <span id="interactionStatus">AWAITING YOUR NEXT MOVE</span>
-        </div>
-
-    </main>
-
-    <div class="transfer-toast" id="transferToast">
-        <span>✦</span>
-        <div>
-            <strong>FILE LAUNCHED</strong>
-            <small>Your file reached the demo portal.</small>
-        </div>
-    </div>
-
-
-    <div class="pair-overlay" id="pairOverlay">
-        <div class="pair-panel">
-
-            <button class="pair-close" id="pairClose">×</button>
-
-            <div class="section-label">FLUX / DEVICE CONNECTION</div>
-
-            <h2>Bring your<br><span>devices together.</span></h2>
-
-            <p class="pair-description">
-                Scan this QR code with another device to connect it to your FLUX Space.
-            </p>
-
-            <div class="qr-container" id="qrContainer">
-                <span>GENERATING CONNECTION...</span>
-            </div>
-
-            <div class="pair-code-label">YOUR PAIRING CODE</div>
-            <div class="pair-code" id="pairCode">------</div>
-
-            <div class="pair-status" id="pairStatus">
-                WAITING FOR ANOTHER DEVICE...
-            </div>
-
-            <button class="pair-copy" id="copyPairCode">
-                COPY PAIRING CODE
-            </button>
-
-            <p class="pair-footnote">
-                BOTH DEVICES MUST BE CONNECTED TO THE INTERNET.
-            </p>
-
-        </div>
-    </div>
-
-    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-
-    <script src="/static/space.js"></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111522"><title>Flux — Workspace</title><link rel="stylesheet" href="/static/style.css?v=2">
+<script src="/static/main.js?v=2" defer></script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js" defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script><script src="/static/space.js?v=2" defer></script></head>
+<body class="workspace-page">
+<header class="topbar shell"><a class="brand" href="/" aria-label="Flux home"><span class="brandmark" aria-hidden="true"></span><span>flux<span class="brand-dot">.</span></span></a><div class="navlinks"><span>Workspace</span></div><div class="nav-actions"><span id="connectionStatus" class="connection"><span class="live-dot"></span> Connecting</span><button class="icon-btn theme-toggle" aria-label="Switch color theme" title="Switch theme">☀</button></div></header>
+<main class="shell dashboard">
+<div class="dash-header"><div><h1>Your workspace<span class="brand-dot">.</span></h1><p>Connect your devices and move what matters.</p></div><div class="mode-switch" aria-label="Transfer mode"><button id="sendMode" aria-pressed="true">→ Send</button><button id="receiveMode" aria-pressed="false">↓ Receive</button></div></div>
+<div class="workspace-grid">
+<section class="glass panel files-panel" aria-labelledby="queueTitle"><div class="panel-head"><div><h2 id="queueTitle">File queue</h2><p id="queueSummary">Add files to get started.</p></div><button class="button secondary compact" id="addFiles">＋ Add files</button><input type="file" id="workspaceInput" multiple hidden></div>
+<button type="button" id="dropZone" class="drop-zone"><span class="drop-icon">↑</span><strong>Drop files here</strong><span>or tap to browse your device</span></button>
+<div class="file-toolbar" id="fileToolbar" hidden><label class="check-label"><input id="selectFiles" type="checkbox"> Select all</label><button class="text-btn" id="clearFiles">Clear queue</button></div><div id="fileList" class="file-list"></div>
+<div class="send-bar"><div><strong id="selectionSummary">No files selected</strong><small id="sendHint">Connect a device to send.</small></div><button class="button primary" id="sendBatch" disabled>Send files →</button></div>
+</section>
+<section class="glass panel devices-panel" aria-labelledby="pairTitle"><div class="panel-head"><div><h2 id="pairTitle">Devices</h2><p id="pairSubtitle">Pair another device to begin.</p></div><span class="panel-symbol">⌁</span></div>
+<label for="deviceName" class="field-label">Your device name</label><input id="deviceName" class="field" maxlength="50" autocomplete="off" placeholder="Device name">
+<div id="senderPair"><div id="roomEmpty"><button id="createRoom" class="button primary full">Create pairing room <span>＋</span></button></div>
+<div id="roomInfo" class="room-info" hidden><div class="room-top"><span class="field-label">Pairing code</span><span id="roomExpiry" class="muted small"></span></div><div class="code-row"><strong id="pairCode">------</strong><button class="icon-btn" id="copyCode" aria-label="Copy pairing code" title="Copy code">□</button></div><div class="qr-box" id="qrContainer"></div><p class="small muted" id="qrHint">Scan with another device or share the link.</p><div class="split"><button id="copyLink" class="button secondary compact">Copy link</button><button id="closeRoom" class="button secondary compact">Close room</button></div></div></div>
+<form id="receiverPair" hidden><label for="joinCode" class="field-label">Enter pairing code</label><div class="join-row"><input class="field code-input" id="joinCode" maxlength="6" pattern="[A-Za-z0-9]{6}" required placeholder="ABC123" autocomplete="off" autocapitalize="characters"><button class="button primary" id="joinRoom" type="submit">Join</button></div><button type="button" id="leaveRoom" class="button secondary full" hidden>Leave room</button></form>
+<p id="pairStatus" role="status" class="pair-status"></p>
+<div id="deviceList" class="device-list"><div class="empty-message"><span>⌁</span><p>No devices connected yet.</p></div></div>
+</section>
+<section class="glass panel activity-panel"><div class="panel-head"><div><h2>Transfer activity</h2><p id="activityStatus">No active transfers.</p></div><button id="cancelTransfer" class="button secondary compact" hidden>Cancel</button></div><div id="activeTransfer" hidden><div class="progress-top"><strong id="transferName"></strong><span id="progressPercent">0%</span></div><progress id="transferProgress" value="0" max="100"></progress><div class="progress-top"><small id="transferDetails"></small><small id="transferSpeed"></small></div></div>
+<div id="receivedFiles" class="received-files"></div></section>
+<section class="glass panel history-panel"><div class="panel-head"><div><h2>Recent transfers</h2><p>Saved in this browser.</p></div><button class="text-btn" id="clearHistory">Clear</button></div><div id="historyList" class="history-list"></div></section>
+</div>
+<footer class="footer"><span>Files are transferred via WebRTC. Receivers must approve incoming files.</span><a href="/">Back home →</a></footer>
+</main>
+<dialog id="incomingDialog" class="glass dialog"><h2>Incoming file</h2><p id="incomingDetails"></p><div class="dialog-actions"><button class="button secondary" id="declineIncoming">Decline</button><button class="button primary" id="acceptIncoming">Accept</button></div></dialog>
+<div id="transferToast" role="status" aria-live="polite" class="toast"></div>
+</body></html>

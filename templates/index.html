@@ -1,169 +1,45 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080806">
-
-    <title>FLUX — Sharing, in Motion.</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="/static/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111522"><meta name="description" content="Share files directly between devices with Flux. Pair with a code or QR link, choose files, and send.">
+<title>Flux — Move freely.</title><link rel="stylesheet" href="/static/style.css?v=2">
+<script src="/static/main.js?v=2" defer></script>
 </head>
-
 <body>
-
-    <div class="noise"></div>
-    <canvas id="particles"></canvas>
-
-    <div class="ambient-glow"></div>
-
-    <header class="navbar">
-        <a href="/" class="logo">FLUX<span>.</span></a>
-
-        <nav>
-            <a href="#experience">Experience</a>
-            <a href="#about">About</a>
-        </nav>
-
-        <button class="nav-button" id="navEnter">
-            Enter FLUX <span>↗</span>
-        </button>
-    </header>
-
-    <main>
-
-        <section class="hero" id="experience">
-
-            <div class="hero-lines"></div>
-
-            <div class="eyebrow">
-                <span class="status-dot"></span>
-                THE NEXT DIMENSION OF FILE SHARING
-            </div>
-
-            <h1 class="hero-title">
-                MOVE<span class="gold">.</span><br>
-                <span class="outline">WITHOUT</span><br>
-                LIMITS<span class="gold">.</span>
-            </h1>
-
-            <p class="hero-description">
-                Files shouldn't have to travel the ordinary way.
-                Move them, throw them, send them.
-                Experience sharing in an entirely new dimension.
-            </p>
-
-            <div class="hero-actions">
-                <button class="primary-button" id="startButton"
-                    onclick="window.location.href='/space'">
-                    <span>Experience FLUX</span>
-                    <span class="arrow">↗</span>
-                </button>
-
-                <a href="#about" class="secondary-button">
-                    Discover the experience <span>↓</span>
-                </a>
-            </div>
-
-            <div class="hero-bottom">
-                <div class="scroll-indicator">
-                    <span class="scroll-line"></span>
-                    SCROLL TO EXPLORE
-                </div>
-
-                <div class="hero-caption">
-                    DESIGNED FOR MOVEMENT.
-                    <span>BUILT FOR EVERY DEVICE.</span>
-                </div>
-            </div>
-
-        </section>
-
-        <section class="about" id="about">
-            <div class="section-label">01 / A DIFFERENT WAY TO SHARE</div>
-
-            <h2>
-                Sharing is no longer<br>
-                <span>just sending.</span>
-            </h2>
-
-            <p>
-                Imagine moving a file with a gesture.
-                Throwing it towards another device.
-                Watching it travel through space.
-                That's the experience we're creating.
-            </p>
-
-            <div class="feature-grid">
-
-                <article class="feature-card">
-                    <span class="feature-number">01</span>
-                    <div class="feature-icon">↗</div>
-                    <h3>Throw it.</h3>
-                    <p>Grab a file. Flick it. Let it fly.</p>
-                </article>
-
-                <article class="feature-card">
-                    <span class="feature-number">02</span>
-                    <div class="feature-icon">◉</div>
-                    <h3>Find them.</h3>
-                    <p>Connect your devices effortlessly.</p>
-                </article>
-
-                <article class="feature-card">
-                    <span class="feature-number">03</span>
-                    <div class="feature-icon">✳</div>
-                    <h3>Send it.</h3>
-                    <p>Experience sharing without boundaries.</p>
-                </article>
-
-            </div>
-        </section>
-
-        <footer>
-            <a href="/" class="logo">FLUX<span>.</span></a>
-            <span>SHARING, IN MOTION.</span>
-            <span>© 2026 FLUX</span>
-        </footer>
-
-    </main>
-
-    <!-- File selection experience -->
-    <div class="drop-overlay" id="dropOverlay">
-        <div class="drop-panel">
-            <button class="close-drop" id="closeDrop">×</button>
-
-            <div class="section-label">YOUR NEXT MOVE STARTS HERE</div>
-
-            <h2>Let's make<br><span>something move.</span></h2>
-
-            <div class="drop-zone" id="dropZone">
-                <div class="upload-symbol">↑</div>
-                <h3>Drop your files here</h3>
-                <p>Or select files from your device</p>
-
-                <button class="select-button" id="selectFiles">
-                    Select files
-                </button>
-
-                <input type="file" id="fileInput" multiple hidden>
-            </div>
-
-            <div class="selected-files" id="selectedFiles"></div>
-
-            <p class="privacy-note">
-                YOUR FILES STAY YOURS. TRANSFER COMING SOON.
-            </p>
-        </div>
-    </div>
-
-    <script src="/static/main.js"></script>
-
-</body>
-</html>
+<header class="topbar shell">
+<a class="brand" href="/" aria-label="Flux home"><span class="brandmark" aria-hidden="true"></span><span>flux<span class="brand-dot">.</span></span></a>
+<nav class="navlinks"><a href="#how">How it works</a><a href="#features">Features</a></nav>
+<div class="nav-actions"><button class="icon-btn theme-toggle" aria-label="Switch color theme" title="Switch theme">☀</button><a class="button primary compact" href="/space">Open workspace <span>→</span></a></div>
+</header>
+<main class="shell">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> Peer-to-peer file sharing</div>
+<h1>Move files.<br><span class="gradient-text">Move freely.</span></h1>
+<p>From your laptop to your phone, and everywhere in between. Connect your devices and share files directly, right from your browser.</p>
+<div class="hero-actions"><a class="button primary" href="/space">Start sharing <span>→</span></a><a class="button secondary" href="/space?mode=receive">Receive files <span>↓</span></a></div>
+<div class="hero-note"><span class="tiny-dot"></span> No account needed <span class="tiny-dot"></span> Your browser is your workspace</div>
+</div>
+<div class="hero-art" aria-hidden="true">
+<div class="orbit-art orbit-a"></div><div class="orbit-art orbit-b"></div><div class="orbit-art orbit-c"></div>
+<div class="art-device art-laptop"><div class="art-device-top"><i></i><i></i><i></i></div><div class="art-file"><span>→</span><div><b>Ready to send</b><small>Design files</small></div></div><div class="art-line"></div><div class="art-line short"></div></div>
+<div class="art-center"><span></span></div>
+<div class="art-device art-phone"><div class="phone-cam"></div><span class="art-check">✓</span><b>Received</b><small>Direct connection</small><div class="art-progress"></div></div>
+<div class="art-label"><span class="live-dot"></span> Connected</div>
+</div>
+</section>
+<section id="how" class="content-section">
+<div class="section-intro"><h2>From here to there.</h2><p>Three steps, one shared space.</p></div>
+<div class="three-grid">
+<article class="glass info-card"><span class="feature-icon">#</span><h3>Pair your devices</h3><p>Share a short code, link or QR code with the device receiving your files.</p></article>
+<article class="glass info-card"><span class="feature-icon">＋</span><h3>Drop in your files</h3><p>Choose photos, videos, documents or other files and select the connected recipients.</p></article>
+<article class="glass info-card"><span class="feature-icon">→</span><h3>Send directly</h3><p>Follow your transfer in real time. Receivers approve files before they arrive.</p></article>
+</div></section>
+<section id="features" class="content-section"><div class="section-intro"><h2>Built for the way you share.</h2></div>
+<div class="three-grid"><article class="glass info-card"><span class="feature-icon">↔</span><h3>Across devices</h3><p>Use your existing browser; no desktop or mobile app required.</p></article>
+<article class="glass info-card"><span class="feature-icon">◉</span><h3>Private by design</h3><p>WebRTC carries file bytes between browsers. The server helps them connect.</p></article>
+<article class="glass info-card"><span class="feature-icon">▤</span><h3>Multiple files and devices</h3><p>Manage your queue, choose recipients and track transfer outcomes in one place.</p></article></div>
+</section>
+<footer class="footer"><a class="brand" href="/"><span class="brandmark" aria-hidden="true"></span>flux.</a><span>Sharing, in motion.</span><a href="/space">Open workspace →</a></footer>
+</main>
+</body></html>
